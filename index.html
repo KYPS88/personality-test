@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>รู้จักตัวเอง — แบบทดสอบบุคลิกภาพและคู่มือ</title>
 <meta name="description" content="แบบทดสอบบุคลิกภาพภาษาไทย 5 ชุด ทำฟรี อ่านผลทันที และเลือกคู่มือฉบับเต็มที่เขียนตามคะแนนของคุณเอง">
+<link rel="canonical" href="https://kyps88.github.io/personality-test/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="รู้จักตัวเอง — แบบทดสอบบุคลิกภาพและคู่มือ">
+<meta property="og:description" content="แบบทดสอบบุคลิกภาพภาษาไทย 5 ชุด ทำฟรี อ่านผลทันที และเลือกคู่มือฉบับเต็มที่เขียนตามคะแนนของคุณเอง">
+<meta property="og:url" content="https://kyps88.github.io/personality-test/">
+<meta property="og:site_name" content="ตามใจแม่">
+<meta property="og:locale" content="th_TH">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -74,6 +81,8 @@ body{
 .sidefoot{border-top:1px solid var(--line);padding:10px;}
 .nav.shop{background:linear-gradient(135deg,rgba(217,164,65,.16),rgba(185,140,206,.10));border-color:rgba(217,164,65,.34);}
 .nav.shop.on{background:linear-gradient(135deg,rgba(217,164,65,.3),rgba(185,140,206,.18));}
+.nav.read2{background:rgba(62,142,126,.1);border-color:rgba(62,142,126,.28);}
+.nav.read2 .dot{font-family:'IBM Plex Sans Thai',sans-serif;font-size:11px;font-weight:600;}
 .nav.read{background:rgba(62,142,126,.12);border-color:rgba(62,142,126,.34);margin-top:5px;}
 .nav.read:hover{background:rgba(62,142,126,.2);}
 .sidefoot .tiny{font-size:10.5px;color:#6E7699;text-align:center;padding:8px 4px 2px;line-height:1.6;}
@@ -216,6 +225,14 @@ iframe#view{width:100%;height:100%;border:0;display:block;background:var(--ink);
     </div>
 
     <div class="sidefoot">
+      <a class="nav read2" data-k="articles">
+        <div class="dot" style="background:#3E8E7E">อ่าน</div>
+        <div class="txt">
+          <div class="a">บทความ</div>
+          <div class="b">จิตวิทยาเข้าใจง่าย</div>
+        </div>
+        <div class="st new">&rsaquo;</div>
+      </a>
       <a class="nav shop" data-k="shop">
         <div class="dot" style="background:linear-gradient(135deg,#D9A441,#B98CCE)">฿</div>
         <div class="txt">
@@ -263,6 +280,7 @@ var PAGES = {
   enneagram: {file:'enneagram.html', title:'Enneagram',          qs:'63 ข้อ',  color:'#B98CCE', label:'03', sub:'9 ไทป์ · แรงจูงใจลึก', test:true, lsid:'enneagram'},
   sixteen:   {file:'sixteen.html',   title:'16 ตัวตน',            qs:'60 ข้อ',  color:'#6FA8DC', label:'04', sub:'4 แกน · 16 แบบ', test:true, lsid:'sixteen'},
   mom:       {file:'mom/',           title:'แม่ 9 แบบ',           qs:'36 ข้อ',  color:'#E5806F', label:'05', sub:'สไตล์การเลี้ยงลูก', test:true, lsid:'__mom'},
+  articles:  {file:'articles/',     title:'บทความ',             qs:'',        color:'#3E8E7E', label:'อ่าน', sub:'จิตวิทยาเข้าใจง่าย', test:false},
   shop:      {file:'shop.html',      title:'ร้านคู่มือ',           qs:'',        color:'#D9A441', label:'฿', sub:'ทุกเล่ม ทุกราคา', test:false}
 };
 var TEST_ORDER = ['bigfive','hexaco','enneagram','sixteen','mom'];
@@ -358,6 +376,7 @@ function keyFromHref(href){
   h = h.replace(/^\.\//,'').replace(/^\.\.\//,'').replace(/^\//,'');
   if(h === '' || h === 'index.html' || h === 'home.html' || h === 'personality-test/') return 'home';
   if(h === 'mom/' || h === 'mom/index.html' || h === 'mom') return 'mom';
+  if(h === 'articles/' || h === 'articles/index.html' || h === 'articles') return 'articles';
   for(var k in PAGES){
     var f = PAGES[k].file.replace(/^\.\//,'');
     if(h === f) return k;

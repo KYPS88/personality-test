@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+
+# เปิดให้ AI ที่มาอ่านเพื่อตอบคำถามผู้ใช้เข้าถึงได้
+# ดูสรุปเนื้อหาทั้งเว็บได้ที่ /llms.txt
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://kyps88.github.io/personality-test/sitemap.xml
